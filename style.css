@@ -1,0 +1,194 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #e0f2fe, #eef2ff);
+    min-height: 100vh;
+    color: #1e293b;
+}
+
+header {
+    text-align: center;
+    padding: 60px 20px 40px;
+}
+
+header h1 {
+    font-size: 36px;
+    color: #1e40af;
+    margin-bottom: 15px;
+}
+
+header p {
+    color: #64748b;
+    font-size: 17px;
+}
+
+.toggle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 30px;
+    font-weight: bold;
+}
+
+.switch {
+    position: relative;
+    width: 55px;
+    height: 28px;
+}
+
+.switch input {
+    display: none;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    background: #2563eb;
+    inset: 0;
+    border-radius: 30px;
+    transition: 0.4s;
+}
+
+.slider::before {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: white;
+    border-radius: 50%;
+    left: 4px;
+    bottom: 4px;
+    transition: 0.4s;
+}
+
+input:checked + .slider::before {
+    transform: translateX(27px);
+}
+
+.pricing-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    padding: 30px 20px 70px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: white;
+    width: 300px;
+    padding: 35px 25px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    position: relative;
+    overflow: hidden;
+    transition: 0.4s ease;
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 40px rgba(37,99,235,0.2);
+}
+
+.card h2 {
+    color: #1e40af;
+    margin-bottom: 12px;
+}
+
+.description {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.price {
+    font-size: 36px;
+    color: #2563eb;
+    margin-bottom: 25px;
+}
+
+.price span {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.card ul {
+    list-style: none;
+    text-align: left;
+    margin: 25px 0;
+}
+
+.card li {
+    padding: 12px 0;
+    border-bottom: 1px solid #e2e8f0;
+    color: #475569;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: #2563eb;
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #1e40af;
+    transform: scale(1.04);
+}
+
+.popular {
+    border: 2px solid #2563eb;
+    transform: scale(1.05);
+}
+
+.popular:hover {
+    transform: scale(1.08) translateY(-10px);
+}
+
+.badge {
+    position: absolute;
+    top: 18px;
+    right: -35px;
+    background: #f59e0b;
+    color: white;
+    padding: 8px 40px;
+    transform: rotate(45deg);
+    font-size: 10px;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+}
+
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 27px;
+    }
+
+    .pricing-container {
+        flex-direction: column;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .popular {
+        transform: none;
+    }
+}
